@@ -796,11 +796,11 @@ function animate() {
   wheelFrame.visible = finalRingOpacity > 0.01;
   if (wheelFrame.visible) {
     if (heroWheelVis > assembleRingOpacity) {
-      // Hero right-side zodiac wheel (grand & balanced) with floating 3D signs orbiting in front of it!
-      wheelFrame.position.set(mobileView ? 0 : 4.15, mobileView ? -0.25 : 0.05, -0.6);
-      wheelFrame.scale.setScalar((mobileView ? 0.56 : 0.86));
-      wheelFrame.rotation.x = 0.14;
-      wheelFrame.rotation.y = -0.2 + Math.sin(t * 0.25) * 0.08;
+      // Hero right-side zodiac wheel scaled right up to the outer orbital hairline!
+      wheelFrame.position.set(mobileView ? 0 : 4.1, mobileView ? -0.25 : -0.05, -0.6);
+      wheelFrame.scale.setScalar((mobileView ? 0.64 : 1.04));
+      wheelFrame.rotation.x = 0.12;
+      wheelFrame.rotation.y = -0.18 + Math.sin(t * 0.25) * 0.08;
       wheelFrame.rotation.z = wheelGlobalRotZ;
     } else {
       wheelFrame.position.set(wheelOffsetX, wheelOffsetY, wheelOffsetZ);
