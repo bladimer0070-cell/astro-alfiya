@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Альфия, ты же знаешь — Классическая астрология</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Luxury Fill + Particle Dissolve Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <canvas id="preloader-canvas"></canvas>
+  </div>
+
+  <!-- Paper grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Delicate Architectural Celestial Atlas Background -->
+  <div class="atlas-bg" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <svg class="atlas-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <!-- Fine orbital arcs centered on the right 3D stage -->
+      <circle cx="1060" cy="460" r="240" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 6" />
+      <circle cx="1060" cy="460" r="370" stroke="currentColor" stroke-width="0.65" />
+      <circle cx="1060" cy="460" r="520" stroke="currentColor" stroke-width="0.55" stroke-dasharray="2 10" />
+      <circle cx="1060" cy="460" r="690" stroke="currentColor" stroke-width="0.45" />
+      <!-- Precision axis hairlines -->
+      <line x1="0" y1="460" x2="1440" y2="460" stroke="currentColor" stroke-width="0.45" />
+      <line x1="1060" y1="0" x2="1060" y2="900" stroke="currentColor" stroke-width="0.45" />
+      <!-- Corner crosshair ticks -->
+      <path d="M52 120 H76 M64 108 V132" stroke="currentColor" stroke-width="0.8" />
+      <path d="M1364 780 H1388 M1376 768 V792" stroke="currentColor" stroke-width="0.8" />
+    </svg>
+    <div class="atlas-coord bottom-left">ECLIPTIC · 360° · XII HOUSES</div>
+  </div>
+
+  <!-- Fixed 3D WebGL Canvas -->
+  <canvas id="astro-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Navigation -->
+  <header class="site-header">
+    <a href="#hero" class="brand-mark">
+      <span class="brand-dot"></span>
+      <span data-i18n="brand">Альфия</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Навигация">
+      <a href="#about" data-i18n="nav_about">О подходе</a>
+      <a href="#mechanics" data-i18n="nav_mechanics">Как это работает</a>
+      <a href="#services" data-i18n="nav_services">Консультации</a>
+      <a href="#cases" data-i18n="nav_cases">Истории</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Язык">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <span class="lang-sep">/</span>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="https://t.me/m/pHjIf7hjNjM6" target="_blank" rel="noopener" class="header-cta" data-i18n="nav_cta">
+        Написать
+      </a>
+    </div>
+  </header>
+
+  <main id="smooth-wrapper">
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="section hero-section" data-stage="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span data-i18n="hero_eyebrow">Практика с 2021 года</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line" data-i18n="hero_title_1">Альфия,</span>
+            <span class="title-line italic" data-i18n="hero_title_2">ты же знаешь</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Так мне пишут, когда вопрос не даёт уснуть.<br>
+            Любит ли он. Сгорят ли деньги. Где вещь, которую искали неделю.<br>
+            Отвечаю по карте — точно, детально и по делу.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#services" class="btn-primary">
+              <span data-i18n="hero_btn_services">Выбрать консультацию</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </a>
+            <a href="https://t.me/m/pHjIf7hjNjM6" target="_blank" rel="noopener" class="btn-ghost" data-i18n="hero_btn_tg">
+              Написать Альфие
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-num">~3 000</span>
+              <span class="metric-label" data-i18n="metric_1">разобранных вопросов</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-num" data-i18n="metric_2_num">5 лет</span>
+              <span class="metric-label" data-i18n="metric_2">очной академии МАА</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-num" data-i18n="metric_3_num">20 лет</span>
+              <span class="metric-label" data-i18n="metric_3">в собственном бизнесе</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-spacer" aria-hidden="true">
+          <div class="scroll-hint">
+            <span data-i18n="scroll_hint">Листайте вниз</span>
+            <div class="scroll-line"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT / FLIGHT STAGE -->
+    <section id="about" class="section about-section" data-stage="scatter">
+      <div class="container about-grid">
+        <div class="about-left">
+          <div class="section-index">01 / <span data-i18n="sec_about_tag">О подходе</span></div>
+          <h2 class="section-title" data-i18n="about_title">
+            Не гадание и не «волшебная таблетка».<br>
+            <em>Небесная механика</em> и логика фактов.
+          </h2>
+
+          <!-- Editorial Portrait with Rotating Metallic Zodiac Halo Behind -->
+          <div class="portrait-stage">
+            <svg class="portrait-zodiac-ring" viewBox="0 0 460 460" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="haloGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e5c887" />
+                  <stop offset="50%" stop-color="#b89049" />
+                  <stop offset="100%" stop-color="#7c5d26" />
+                </linearGradient>
+                <linearGradient id="haloBordeaux" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b0283f" />
+                  <stop offset="50%" stop-color="#7a1728" />
+                  <stop offset="100%" stop-color="#4a0b16" />
+                </linearGradient>
+                <linearGradient id="haloSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#eef2f8" />
+                  <stop offset="50%" stop-color="#a8b2c4" />
+                  <stop offset="100%" stop-color="#697488" />
+                </linearGradient>
+                <linearGradient id="haloNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#89c9ff" />
+                  <stop offset="50%" stop-color="#4b97e2" />
+                  <stop offset="100%" stop-color="#2769b2" />
+                </linearGradient>
+                <filter id="glyph3d" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="1.2" dy="2.2" stdDeviation="1.4" flood-color="#1e140c" flood-opacity="0.28" />
+                </filter>
+              </defs>
+              <circle cx="230" cy="230" r="222" stroke="#b59254" stroke-width="1" stroke-dasharray="3 6" opacity="0.7" />
+              <circle cx="230" cy="230" r="208" stroke="#b59254" stroke-width="1.35" opacity="0.9" />
+              <circle cx="230" cy="230" r="164" stroke="#7a1728" stroke-width="1.05" opacity="0.55" />
+              <circle cx="230" cy="230" r="120" stroke="#b59254" stroke-width="0.85" stroke-dasharray="2 5" opacity="0.55" />
+              <circle cx="230" cy="230" r="68" stroke="#b59254" stroke-width="0.75" opacity="0.4" />
+              <!-- Subtle 12 astrological house spokes visible behind Alfiya -->
+              <g stroke="#b59254" stroke-width="0.7" opacity="0.38">
+                <line x1="230" y1="66" x2="230" y2="394" />
+                <line x1="66" y1="230" x2="394" y2="230" />
+                <line x1="114" y1="114" x2="346" y2="346" />
+                <line x1="346" y1="114" x2="114" y2="346" />
+                <line x1="148" y1="88" x2="312" y2="372" />
+                <line x1="312" y1="88" x2="148" y2="372" />
+              </g>
+              <!-- 12 custom metallic 3D-styled zodiac glyphs (zero SVG filter rasterization overhead!) -->
+              <g stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <!-- 0 Aries (Bordeaux + gold) -->
+                <g transform="translate(230 42) scale(0.24) translate(-50 -50)" stroke="url(#haloBordeaux)">
+                  <path d="M18 36 C16 18 34 12 44 24 C49 30 50 42 50 86 M82 36 C84 18 66 12 56 24 C51 30 50 42 50 56" />
+                </g>
+                <!-- 1 Taurus (Gold) -->
+                <g transform="translate(324 67) scale(0.24) translate(-50 -50)" stroke="url(#haloGold)">
+                  <path d="M22 18 C28 38 72 38 78 18" /><circle cx="50" cy="60" r="24" />
+                </g>
+                <!-- 2 Gemini (Silver) -->
+                <g transform="translate(393 136) scale(0.24) translate(-50 -50)" stroke="url(#haloSilver)">
+                  <path d="M18 20 C36 28 64 28 82 20 M18 80 C36 72 64 72 82 80 M37 25 L37 75 M63 25 L63 75" />
+                </g>
+                <!-- 3 Cancer (Water -> Royal Navy) -->
+                <g transform="translate(418 230) scale(0.24) translate(-50 -50)" stroke="url(#haloNavy)">
+                  <circle cx="29" cy="36" r="12" /><path d="M29 24 C50 22 68 30 82 44" /><circle cx="71" cy="64" r="12" /><path d="M71 76 C50 78 32 70 18 56" />
+                </g>
+                <!-- 4 Leo (Bordeaux) -->
+                <g transform="translate(393 324) scale(0.24) translate(-50 -50)" stroke="url(#haloBordeaux)">
+                  <circle cx="29" cy="62" r="13" /><path d="M40 54 C36 30 50 16 64 20 C78 24 76 46 66 64 C60 76 70 84 82 76" />
+                </g>
+                <!-- 5 Virgo (Gold) -->
+                <g transform="translate(324 393) scale(0.24) translate(-50 -50)" stroke="url(#haloGold)">
+                  <path d="M16 26 L23 26 L23 76 M23 36 C28 22 44 22 44 38 L44 76 M44 36 C50 22 65 22 65 38 L65 72 C65 80 74 84 82 78 M65 44 C78 36 84 48 76 62 C68 74 56 80 48 86" />
+                </g>
+                <!-- 6 Libra (Silver) -->
+                <g transform="translate(230 418) scale(0.24) translate(-50 -50)" stroke="url(#haloSilver)">
+                  <path d="M16 74 L84 74 M16 54 L34 54 C32 32 68 32 66 54 L84 54" />
+                </g>
+                <!-- 7 Scorpio (Water -> Royal Navy) -->
+                <g transform="translate(136 393) scale(0.24) translate(-50 -50)" stroke="url(#haloNavy)">
+                  <path d="M16 26 L23 26 L23 74 M23 36 C28 22 44 22 44 38 L44 74 M44 36 C50 22 65 22 65 38 L65 70 C65 80 76 80 84 68 M74 66 L85 66 L83 78" />
+                </g>
+                <!-- 8 Sagittarius (Bordeaux) -->
+                <g transform="translate(67 324) scale(0.24) translate(-50 -50)" stroke="url(#haloBordeaux)">
+                  <path d="M22 78 L78 22 M52 22 L78 22 L78 48 M28 46 L54 72" />
+                </g>
+                <!-- 9 Capricorn (Gold) -->
+                <g transform="translate(42 230) scale(0.24) translate(-50 -50)" stroke="url(#haloGold)">
+                  <path d="M16 26 L26 26 L40 72 L56 26 C68 24 76 36 68 52 C60 66 54 74 66 80 C78 84 86 72 78 62 C70 54 58 62 56 72" />
+                </g>
+                <!-- 10 Aquarius (Silver) -->
+                <g transform="translate(67 136) scale(0.24) translate(-50 -50)" stroke="url(#haloSilver)">
+                  <path d="M14 40 C22 26 30 26 38 40 C46 54 54 54 62 40 C70 26 78 26 86 40 M14 66 C22 52 30 52 38 66 C46 80 54 80 62 66 C70 52 78 52 86 66" />
+                </g>
+                <!-- 11 Pisces (Water -> Royal Navy) -->
+                <g transform="translate(136 67) scale(0.24) translate(-50 -50)" stroke="url(#haloNavy)">
+                  <path d="M24 18 C42 36 42 64 24 82 M76 18 C58 36 58 64 76 82 M20 50 L80 50" />
+                </g>
+              </g>
+            </svg>
+            <div class="portrait-cutout">
+              <img src="alfiya-cutout.png" alt="Альфия — астролог классической школы" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="editorial-card glass-card">
+            <p class="editorial-p" data-i18n="about_p1">
+              Двадцать лет я управляла собственной логистической компанией — тысячи контрактов, ответственность и твёрдые решения.<br>
+              Если бы астрология не работала на практике, я бы не тратила на неё ни своё время, ни ваше.
+            </p>
+            <p class="editorial-p" data-i18n="about_p2">
+              Пять лет очного обучения в Московской Академии Астрологии им. М.&nbsp;Б.&nbsp;Левина, углубленная практика разборов у ученика всемирно известного британского астролога Джона Фроули, в том числе по сложным семейным и психологическим вопросам.<br>
+              Карта показывает факты, а высшее психологическое образование помогает услышать самого человека.
+            </p>
+            <div class="quote-bar">
+              <span class="quote-mark">«</span>
+              <p data-i18n="about_quote">
+                В приливы и отливы тоже можно не верить — Луне от этого ни холодно ни жарко, а процессы идут.<br>
+                На каждый вопрос есть ответ на небе. Его нужно лишь точно расшифровать.
+              </p>
+            </div>
+          </div>
+
+          <div class="principles-grid">
+            <div class="principle-card">
+              <span class="principle-num">I</span>
+              <h3 data-i18n="pr_1_title">Говорю, как есть</h3>
+              <p data-i18n="pr_1_desc">Никаких «снятий кармы», ритуалов и красивых сказок ради повторной оплаты.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-num">II</span>
+              <h3 data-i18n="pr_2_title">Сначала диалог</h3>
+              <p data-i18n="pr_2_desc">На экспресс-разборе не беру оплату, пока не пообщаюсь с вами и не увижу вашу ситуацию в карте.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-num">III</span>
+              <h3 data-i18n="pr_3_title">Конфиденциальность</h3>
+              <p data-i18n="pr_3_desc">Все разборы строго приватны. Истории публикуются только обезличенно и с согласия.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ASSEMBLY STAGE (THE WHEEL COMES TOGETHER IN CENTER) -->
+    <section id="mechanics" class="section assembly-section" data-stage="assemble">
+      <div class="container assembly-inner">
+        <div class="assembly-header">
+          <div class="section-index">02 / <span data-i18n="sec_mech_tag">Точка сборки</span></div>
+          <h2 class="section-title center" data-i18n="mech_title">
+            Когда вопрос сформулирован точно —<br><em>карта складывается в ответ</em>
+          </h2>
+        </div>
+
+        <!-- Central stage where the 3D platinum/graphite wheel assembles -->
+        <div class="assembly-stage-spacer" aria-hidden="true">
+          <div class="wheel-caption-top" data-i18n="wheel_cap_top">12 СЕКТОРОВ · ТОЧНАЯ ГЕОМЕТРИЯ ВОПРОСА</div>
+          <div class="wheel-caption-bottom" data-i18n="wheel_cap_bot">ОДИН ВОПРОС — ОДИН ТОЧНЫЙ ОТВЕТ</div>
+        </div>
+
+        <!-- Interactive Question Check -->
+        <div class="question-filter-wrap">
+          <div class="filter-tabs" role="tablist">
+            <span class="tab-indicator" aria-hidden="true"></span>
+            <button class="filter-tab active" data-filter="works" role="tab" aria-selected="true" data-i18n="tab_works">
+              Какие вопросы сработают
+            </button>
+            <button class="filter-tab" data-filter="not-works" role="tab" aria-selected="false" data-i18n="tab_not_works">
+              Какие вопросы не беру
+            </button>
+          </div>
+
+          <div class="filter-panel active" id="panel-works">
+            <div class="q-chip-grid">
+              <div class="q-chip">
+                <span class="q-status ok">✓</span>
+                <p data-i18n="qw_1">«Нахожусь в отношениях, серьёзно ли у него ко мне, позовёт ли он меня замуж?»</p>
+              </div>
+              <div class="q-chip">
+                <span class="q-status ok">✓</span>
+                <p data-i18n="qw_2">«Поднимут ли мне зарплату? Есть ли карьерный рост на этой работе?»</p>
+              </div>
+              <div class="q-chip">
+                <span class="q-status ok">✓</span>
+                <p data-i18n="qw_3">«Безопасно ли покупать этот автомобиль / заходить в сделку?»</p>
+              </div>
+              <div class="q-chip">
+                <span class="q-status ok">✓</span>
+                <p data-i18n="qw_4">«Где потерянная вещь (документы, люди, животные), найду ли?»</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-panel" id="panel-not-works">
+            <div class="q-chip-grid">
+              <div class="q-chip muted">
+                <span class="q-status no">✕</span>
+                <p data-i18n="qn_1">«Выйду ли я когда-нибудь замуж в этой жизни?» — слишком общий вопрос.</p>
+              </div>
+              <div class="q-chip muted">
+                <span class="q-status no">✕</span>
+                <p data-i18n="qn_2">«Поднимут ли зарплату ровно на 30 000 ₽?» — точные цифры карта не называет.</p>
+              </div>
+              <div class="q-chip muted">
+                <span class="q-status no">✕</span>
+                <p data-i18n="qn_3">«Когда я умру в этой жизни?» Это общий вопрос — не беру в работу.</p>
+              </div>
+              <div class="q-chip muted">
+                <span class="q-status no">✕</span>
+                <p data-i18n="qn_4">«Найду ли я работу?» (если вы её даже не ищете) — нужна реальная ситуация.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SERVICES & PRICING -->
+    <section id="services" class="section services-section" data-stage="services">
+      <div class="container">
+        <div class="services-header">
+          <div>
+            <div class="section-index">03 / <span data-i18n="sec_serv_tag">Консультации</span></div>
+            <h2 class="section-title" data-i18n="serv_title">Форматы и стоимость</h2>
+          </div>
+          <p class="services-note" data-i18n="serv_note">
+            Я не подбираю дорогой инструмент там, где задачу решает простой.<br>
+            Если сомневаетесь — напишите, и я подскажу нужный формат.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- CARD 1: EXPRESS QUESTION -->
+          <article class="service-card featured">
+            <div class="service-top">
+              <span class="service-badge" data-i18n="s1_badge">Дата рождения не нужна</span>
+              <span class="service-num">01</span>
+            </div>
+            <h3 class="service-name" data-i18n="s1_name">Экспресс-вопрос (хорар)</h3>
+            <p class="service-desc" data-i18n="s1_desc">
+              Точный ответ на один конкретный вопрос, который волнует прямо сейчас: отношения, работа, деньги, сделка или поиск потерянной вещи.
+            </p>
+            <ul class="service-list">
+              <li data-i18n="s1_li1">Нужны только: ваш вопрос, город, дата и местное время</li>
+              <li data-i18n="s1_li2">Ответ в удобном мессенджере (текст или голосовое)</li>
+            </ul>
+            <div class="service-footer">
+              <div class="service-price">
+                <span class="price-val" data-price-ru="от 5 000 ₽" data-price-en="from €50">от 5 000 ₽</span>
+              </div>
+              <a href="https://t.me/m/IDJIk0WBYzAy" target="_blank" rel="noopener" class="btn-card" data-i18n="btn_ask">
+                Задать вопрос
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 2: NATAL CHART -->
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-badge subtle" data-i18n="s2_badge">Известное время рождения</span>
+              <span class="service-num">02</span>
+            </div>
+            <h3 class="service-name" data-i18n="s2_name">Натальная карта</h3>
+            <p class="service-desc" data-i18n="s2_desc">
+              Глубокий разбор вашей карты по конкретной сфере: карьера и деньги, отношения, переезд, выбор направления или таланты ребёнка.
+            </p>
+            <ul class="service-list">
+              <li data-i18n="s2_li1">Разбираем то, что важно именно сейчас — без воды</li>
+              <li data-i18n="s2_li2">Онлайн-созвон или подробный разбор в Telegram</li>
+              <li data-i18n="s2_li3">Время на бирке перепроверяю бесплатно (0 ₽)</li>
+            </ul>
+            <div class="service-footer">
+              <div class="service-price">
+                <span class="price-val" data-price-ru="8 000 ₽" data-price-en="€80">8 000 ₽</span>
+              </div>
+              <a href="https://t.me/m/6XqhJmXyYWFi" target="_blank" rel="noopener" class="btn-card" data-i18n="btn_book">
+                Записаться
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 3: FORECAST (INTERACTIVE DEPTH SELECTOR) -->
+          <article class="service-card wide-card">
+            <div class="service-top">
+              <span class="service-badge subtle" data-i18n="s3_badge">Выбирайте глубину прогноза</span>
+              <span class="service-num">03</span>
+            </div>
+            <div class="wide-card-grid">
+              <div>
+                <h3 class="service-name" data-i18n="s3_name">Прогноз на месяц или год</h3>
+                <p class="service-desc" data-i18n="s3_desc">
+                  Понять, к чему готовиться заранее: где ждать рост и удачное окно для решений, а где лучше переждать и подстелить соломку. Чем больше техник — тем детальнее картина.
+                </p>
+
+                <div class="forecast-selector" role="radiogroup" aria-label="Глубина прогноза">
+                  <span class="f-indicator" aria-hidden="true"></span>
+                  <button class="f-opt" data-price-ru="4 000 ₽" data-price-en="€40" data-link="https://t.me/m/4wmg2Sy3ZTcy" data-desc="Быстрый ориентир на ближайший месяц по транзитам." data-en="Quick monthly guidance based on planetary transits.">
+                    <span class="f-title" data-i18n="f1_t">Транзит · 1 месяц</span>
+                    <span class="f-price" data-price-ru="4 000 ₽" data-price-en="€40">4 000 ₽</span>
+                  </button>
+                  <button class="f-opt" data-price-ru="12 000 ₽" data-price-en="€120" data-link="https://t.me/m/nLF6ofBGMWFi" data-desc="Ключевые периоды и повороты на весь год по транзитам." data-en="Key periods and turning points for the year via transits.">
+                    <span class="f-title" data-i18n="f2_t">Транзит · 1 год</span>
+                    <span class="f-price" data-price-ru="12 000 ₽" data-price-en="€120">12 000 ₽</span>
+                  </button>
+                  <button class="f-opt active" data-price-ru="15 000 ₽" data-price-en="€150" data-link="https://t.me/m/L4E48DkUNjli" data-desc="Персональный разбор вашего солярного года от дня рождения до дня рождения." data-en="Personal Solar Return breakdown from birthday to birthday.">
+                    <span class="f-title" data-i18n="f3_t">Соляр · Разбор на год</span>
+                    <span class="f-price" data-price-ru="15 000 ₽" data-price-en="€150">15 000 ₽</span>
+                  </button>
+                  <button class="f-opt" data-price-ru="23 000 ₽" data-price-en="€230" data-link="https://t.me/m/SmHY7D6FOWFi" data-desc="Две классические техники для высокой точности главных событий года." data-en="Two classical methods combined for high-precision major events.">
+                    <span class="f-title" data-i18n="f4_t">Соляр + Дирекции</span>
+                    <span class="f-price" data-price-ru="23 000 ₽" data-price-en="€230">23 000 ₽</span>
+                  </button>
+                  <button class="f-opt" data-price-ru="30 000 ₽" data-price-en="€300" data-link="https://t.me/m/XIImqYTfZWZi" data-desc="Максимальная глубина: все 3 техники прогнозирования в одном полном разборе года." data-en="Maximum depth: all 3 forecasting techniques in one complete annual reading.">
+                    <span class="f-title" data-i18n="f5_t">Соляр + Транзиты + Дирекции</span>
+                    <span class="f-price" data-price-ru="30 000 ₽" data-price-en="€300">30 000 ₽</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="forecast-summary">
+                <div class="summary-label" data-i18n="selected_opt">Выбранный вариант</div>
+                <div class="summary-price" id="forecast-price">15 000 ₽</div>
+                <p class="summary-desc" id="forecast-desc">
+                  Персональный разбор вашего солярного года от дня рождения до дня рождения.
+                </p>
+                <a id="forecast-cta" href="https://t.me/m/L4E48DkUNjli" target="_blank" rel="noopener" class="btn-primary full-width">
+                  <span data-i18n="btn_book">Записаться</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: RECTIFICATION -->
+          <article class="service-card rect-card">
+            <div class="rect-left">
+              <div class="service-top">
+                <span class="service-badge subtle" data-i18n="s4_badge">Уточнение времени рождения</span>
+                <span class="service-num">04</span>
+              </div>
+              <h3 class="service-name" data-i18n="s4_name">Не знаете точное время рождения?</h3>
+              <p class="service-desc" data-i18n="s4_desc">
+                Без точного времени карта «плывёт», а вместе с ней — и выводы. Ректификация восстанавливает точное время по ключевым событиям вашей жизни.
+              </p>
+            </div>
+            <div class="rect-options">
+              <a href="https://t.me/m/gZiZHcupZjdi" target="_blank" rel="noopener" class="rect-row">
+                <span data-i18n="r1_t">Диапазон рождения 2–4 часа</span>
+                <strong data-price-ru="7 000 ₽ →" data-price-en="€70 →">7 000 ₽ →</strong>
+              </a>
+              <a href="https://t.me/m/YxWK6kCHMjJi" target="_blank" rel="noopener" class="rect-row">
+                <span data-i18n="r2_t">Диапазон рождения 4–8 часов</span>
+                <strong data-price-ru="12 000 ₽ →" data-price-en="€120 →">12 000 ₽ →</strong>
+              </a>
+              <div class="rect-row free-row">
+                <span data-i18n="r3_t">Известно время на бирке — перепроверка</span>
+                <strong data-price-ru="0 ₽" data-price-en="€0">0 ₽</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REAL STORIES / CASES -->
+    <section id="cases" class="section cases-section" data-stage="cases">
+      <div class="container">
+        <div class="cases-header">
+          <div class="section-index">04 / <span data-i18n="sec_cases_tag">Истории</span></div>
+          <h2 class="section-title" data-i18n="cases_title">
+            Самый частый вопрос:<br><em>«А это правда работает?»</em>
+          </h2>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div class="case-meta">
+              <span data-i18n="c1_tag">Поиск вещи</span>
+              <span>01</span>
+            </div>
+            <h3 data-i18n="c1_title">Портмоне с документами и картами</h3>
+            <p data-i18n="c1_desc">
+              Клиент потерял портмоне со всеми правами и картами. По карте я описала место, срок и кто найдёт. День в день он нашёл его сам — в своей машине, за задней стенкой бардачка.
+            </p>
+          </article>
+
+          <article class="case-card">
+            <div class="case-meta">
+              <span data-i18n="c2_tag">Крупная покупка</span>
+              <span>02</span>
+            </div>
+            <h3 data-i18n="c2_title">Проверка автомобиля перед сделкой</h3>
+            <p data-i18n="c2_desc">
+              Клиентка планировала брать б/у авто в салоне. Карта показала наихудшее состояние. Она не поверила и заказала экспертизу: 8 аварий, несколько владельцев и сваренный заново бампер.
+            </p>
+          </article>
+
+          <article class="case-card">
+            <div class="case-meta">
+              <span data-i18n="c3_tag">Поиск вещи</span>
+              <span>03</span>
+            </div>
+            <h3 data-i18n="c3_title">Золотая серёжка, потерянная 2 года назад!</h3>
+            <p data-i18n="c3_desc">
+              Точное описание места и времени: золотую серёжку нашли точно в указанный срок, в середине пола, как показала карта.
+            </p>
+          </article>
+        </div>
+
+        <p class="cases-disclaimer" data-i18n="cases_disc">
+          Все кейсы обезличены для сохранения конфиденциальности клиентов. Больше живых отзывов — в Telegram-канале.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FINAL CTA -->
+    <section id="contact" class="section final-section" data-stage="final">
+      <div class="container final-inner">
+        <div class="section-index">05 / <span data-i18n="sec_contact_tag">Связь</span></div>
+        <h2 class="final-title" data-i18n="final_title">
+          Не знаете, какой формат выбрать?<br>
+          <em>Напишите мне — разберёмся вместе.</em>
+        </h2>
+        <p class="final-sub" data-i18n="final_sub">
+          Опишите ситуацию своими словами в удобном мессенджере — Telegram, WhatsApp или MAX.<br>
+          Если вопросов много — выделим главный и подберём подходящий инструмент.
+        </p>
+        <div class="final-actions">
+          <a href="https://t.me/m/pHjIf7hjNjM6" target="_blank" rel="noopener" class="btn-primary large direct-messenger">
+            <span>Telegram</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/79168160290?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%8C%D1%84%D0%B8%D1%8F!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8." target="_blank" rel="noopener" class="btn-primary large direct-messenger">
+            <span>WhatsApp</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+          <a href="https://max.ru/u/f9LHodD0cOJrCoXIJkAV_Lp4_-ABFaa-6InSR6FFR83iYzWFtd-SaGTD3gA" target="_blank" rel="noopener" class="btn-primary large direct-messenger">
+            <span>MAX</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+        </div>
+        <div class="final-channel-row">
+          <a href="https://t.me/alfiya_znaet" target="_blank" rel="noopener" class="btn-ghost" data-i18n="final_channel">
+            Перейти в Telegram-канал
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Messenger Picker Modal (Telegram · WhatsApp · MAX) -->
+  <div class="messenger-modal" id="messenger-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mm-title">
+    <div class="mm-backdrop" data-close-modal></div>
+    <div class="mm-dialog">
+      <button class="mm-close" type="button" aria-label="Закрыть" data-close-modal>✕</button>
+      <div class="mm-eyebrow" data-i18n="mm_eyebrow">Выберите удобный мессенджер</div>
+      <h3 class="mm-title" id="mm-title">Написать Альфие</h3>
+      <p class="mm-sub" data-i18n="mm_sub">Отвечу лично и подскажу дальнейшие шаги.</p>
+      <div class="mm-links">
+        <a id="mm-tg" href="https://t.me/m/pHjIf7hjNjM6" target="_blank" rel="noopener" class="mm-btn mm-tg">
+          <span class="mm-btn-left">
+            <span class="mm-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            </span>
+            <span>
+              <strong>Telegram</strong>
+              <small data-i18n="mm_tg_sub">Быстрый переход в личный чат</small>
+            </span>
+          </span>
+          <span class="mm-arrow">→</span>
+        </a>
+        <a id="mm-wa" href="https://wa.me/79168160290" target="_blank" rel="noopener" class="mm-btn mm-wa">
+          <span class="mm-btn-left">
+            <span class="mm-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.5.078-1.141.109-1.844-.109-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.297-5.047-4.484-.141-.203-1.203-1.609-1.203-3.063 0-1.469.766-2.188 1.031-2.484.281-.297.609-.375.813-.375s.406.016.578.016c.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.094.203-.156.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.313-.141.625.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.094 1.781.844 2.094 1 .313.156.516.234.594.359.078.141.078.797-.172 1.5z"/></svg>
+            </span>
+            <span>
+              <strong>WhatsApp</strong>
+              <small>+7 916 816-02-90</small>
+            </span>
+          </span>
+          <span class="mm-arrow">→</span>
+        </a>
+        <a id="mm-max" href="https://max.ru/u/f9LHodD0cOJrCoXIJkAV_Lp4_-ABFaa-6InSR6FFR83iYzWFtd-SaGTD3gA" target="_blank" rel="noopener" class="mm-btn mm-max">
+          <span class="mm-btn-left">
+            <span class="mm-icon mm-icon-max" aria-hidden="true">M</span>
+            <span>
+              <strong>MAX</strong>
+              <small data-i18n="mm_max_sub">Написать Альфие в MAX</small>
+            </span>
+          </span>
+          <span class="mm-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand" data-i18n="footer_brand">Альфия, ты же знаешь · © 2026</div>
+      <div class="footer-note" data-i18n="footer_note">
+        Информация на сайте носит ознакомительный характер и не является публичной офертой.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js + GSAP via ESM / CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.167.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.167.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
