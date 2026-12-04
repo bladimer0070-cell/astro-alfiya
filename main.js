@@ -559,52 +559,6 @@ for (let i = 0; i < 12; i++) {
   });
 }
 
-// Live style rebuild for 1 / 2 / 3 / 4 & "+ Серебро" toggle
-function rebuildZodiacStyle(preset, withSilver) {
-  currentStylePreset = preset;
-  includeSilver = withSilver;
-
-  for (let i = 0; i < zodiacObjects.length; i++) {
-    const obj = zodiacObjects[i];
-    const oldPos = obj.mesh.position.clone();
-    const oldRot = obj.mesh.rotation.clone();
-    const oldScale = obj.mesh.scale.clone();
-
-    signsContainer.remove(obj.mesh);
-    obj.mesh.traverse((child) => {
-      if (child.isMesh && child.geometry) child.geometry.dispose();
-    });
-    obj.mat.dispose();
-
-    const newMat = makeSignMaterial(i, preset, withSilver);
-    const newMesh = buildCalligraphicSign(i, newMat, preset);
-    newMesh.position.copy(oldPos);
-    newMesh.rotation.copy(oldRot);
-    newMesh.scale.copy(oldScale);
-
-    signsContainer.add(newMesh);
-    obj.mesh = newMesh;
-    obj.mat = newMat;
-  }
-}
-
-document.querySelectorAll('.dock-btn[data-style]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.dock-btn[data-style]').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    rebuildZodiacStyle(parseInt(btn.dataset.style, 10), includeSilver);
-  });
-});
-
-const silverToggleBtn = document.getElementById('silver-toggle');
-if (silverToggleBtn) {
-  silverToggleBtn.addEventListener('click', () => {
-    includeSilver = !includeSilver;
-    silverToggleBtn.classList.toggle('active', includeSilver);
-    rebuildZodiacStyle(currentStylePreset, includeSilver);
-  });
-}
-
 /* =========================================================
    5. ASSEMBLED WHEEL ARCHITECTURE (INSTANCED FOR 120FPS!)
    ========================================================= */
@@ -1086,7 +1040,8 @@ function openMessengerModal(tgUrl, serviceLabel) {
   const fallbackTitle = currentLang === 'en' ? 'Message Alfiya' : 'Написать Альфие';
   const titleText = serviceLabel || fallbackTitle;
   mmTitle.textContent = titleText;
-  mmTg.href = tgUrl || 'https://t.me/m/pHjIf7hjNjM6';
+  const safeTg = typeof tgUrl === 'string' && tgUrl.startsWith('https://t.me/') ? tgUrl : 'https://t.me/m/pHjIf7hjNjM6';
+  mmTg.href = safeTg;
 
   const waText =
     currentLang === 'en'
