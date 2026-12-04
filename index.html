@@ -71,11 +71,6 @@
     <section id="hero" class="section hero-section" data-stage="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            <span data-i18n="hero_eyebrow">Практика с 2021 года</span>
-          </div>
-
           <h1 class="hero-title">
             <span class="title-line" data-i18n="hero_title_1">Альфия,</span>
             <span class="title-line italic" data-i18n="hero_title_2">ты же знаешь</span>
@@ -117,12 +112,7 @@
           </div>
         </div>
 
-        <div class="hero-visual-spacer" aria-hidden="true">
-          <div class="scroll-hint">
-            <span data-i18n="scroll_hint">Листайте вниз</span>
-            <div class="scroll-line"><span></span></div>
-          </div>
-        </div>
+        <div class="hero-visual-spacer" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -131,12 +121,8 @@
       <div class="container about-grid">
         <div class="about-left">
           <div class="section-index">01 / <span data-i18n="sec_about_tag">О подходе</span></div>
-          <h2 class="section-title" data-i18n="about_title">
-            Не гадание и не «волшебная таблетка».<br>
-            <em>Небесная механика</em> и логика фактов.
-          </h2>
 
-          <!-- Editorial Portrait with Rotating Metallic Zodiac Halo Behind -->
+          <!-- Large Editorial Portrait with Rotating Metallic Zodiac Halo Behind -->
           <div class="portrait-stage">
             <svg class="portrait-zodiac-ring" viewBox="0 0 460 460" fill="none" aria-hidden="true">
               <defs>
@@ -234,9 +220,21 @@
               <img src="alfiya-cutout.png" alt="Альфия — астролог классической школы" loading="lazy" />
             </div>
           </div>
+
+          <div class="about-quote-compact">
+            <p data-i18n="about_quote">
+              В приливы и отливы тоже можно не верить — Луне от этого ни холодно ни жарко, а процессы идут.<br>
+              На каждый вопрос есть ответ на небе. Его нужно лишь точно расшифровать.
+            </p>
+          </div>
         </div>
 
         <div class="about-right">
+          <h2 class="section-title about-right-title" data-i18n="about_title">
+            Не гадание и не «волшебная таблетка».<br>
+            <em>Небесная механика</em> и логика фактов.
+          </h2>
+
           <div class="editorial-card glass-card">
             <p class="editorial-p" data-i18n="about_p1">
               Двадцать лет я управляла собственной логистической компанией — тысячи контрактов, ответственность и твёрдые решения.<br>
@@ -246,13 +244,6 @@
               Пять лет очного обучения в Московской Академии Астрологии им. М.&nbsp;Б.&nbsp;Левина, углубленная практика разборов у ученика всемирно известного британского астролога Джона Фроули, в том числе по сложным семейным и психологическим вопросам.<br>
               Карта показывает факты, а высшее психологическое образование помогает услышать самого человека.
             </p>
-            <div class="quote-bar">
-              <span class="quote-mark">«</span>
-              <p data-i18n="about_quote">
-                В приливы и отливы тоже можно не верить — Луне от этого ни холодно ни жарко, а процессы идут.<br>
-                На каждый вопрос есть ответ на небе. Его нужно лишь точно расшифровать.
-              </p>
-            </div>
           </div>
 
           <div class="principles-grid">
@@ -279,21 +270,20 @@
     <!-- SECTION 3: ASSEMBLY STAGE (THE WHEEL COMES TOGETHER IN CENTER) -->
     <section id="mechanics" class="section assembly-section" data-stage="assemble">
       <div class="container assembly-inner">
-        <div class="assembly-header">
+        <div class="assembly-header night-sky-card">
           <div class="section-index">02 / <span data-i18n="sec_mech_tag">Точка сборки</span></div>
           <h2 class="section-title center" data-i18n="mech_title">
             Когда вопрос сформулирован точно —<br><em>карта складывается в ответ</em>
           </h2>
+          <div class="night-sky-sub" data-i18n="wheel_cap_top">12 ЗНАКОВ · ТОЧНЫЙ РАЗБОР ВАШЕЙ СИТУАЦИИ</div>
         </div>
 
-        <!-- Central stage where the 3D platinum/graphite wheel assembles -->
-        <div class="assembly-stage-spacer" aria-hidden="true">
-          <div class="wheel-caption-top" data-i18n="wheel_cap_top">12 СЕКТОРОВ · ТОЧНАЯ ГЕОМЕТРИЯ ВОПРОСА</div>
-          <div class="wheel-caption-bottom" data-i18n="wheel_cap_bot">ОДИН ВОПРОС — ОДИН ТОЧНЫЙ ОТВЕТ</div>
-        </div>
+        <!-- Central stage where the 3D zodiac wheel assembles cleanly with zero overlapping text -->
+        <div class="assembly-stage-spacer" aria-hidden="true"></div>
 
         <!-- Interactive Question Check -->
         <div class="question-filter-wrap">
+          <div class="filter-kicker" data-i18n="wheel_cap_bot">ОДИН ВОПРОС — ОДИН ТОЧНЫЙ ОТВЕТ</div>
           <div class="filter-tabs" role="tablist">
             <span class="tab-indicator" aria-hidden="true"></span>
             <button class="filter-tab active" data-filter="works" role="tab" aria-selected="true" data-i18n="tab_works">

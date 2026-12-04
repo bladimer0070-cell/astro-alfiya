@@ -325,23 +325,24 @@ main, .site-header, .site-footer {
 
 .title-line.italic {
   font-style: italic;
-  padding-left: 0.35em;
+  padding-left: 0;
   color: var(--ink-navy);
 }
 
 .hero-lead {
-  max-width: 500px;
-  font-size: 16px;
-  color: var(--ink-muted);
+  max-width: 560px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
   margin-bottom: 36px;
-  line-height: 1.7;
+  line-height: 1.68;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 56px;
+  gap: 16px;
+  margin-bottom: 52px;
 }
 
 .btn-primary {
@@ -349,13 +350,13 @@ main, .site-header, .site-footer {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 15px 28px;
+  padding: 17px 32px;
   border-radius: 999px;
   background: var(--ink-navy);
   color: #f7f4ed;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.01em;
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   box-shadow: 0 10px 30px rgba(20, 28, 43, 0.16);
@@ -380,50 +381,53 @@ main, .site-header, .site-footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 26px;
+  padding: 17px 30px;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--line-strong);
   color: var(--ink);
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  background: rgba(255, 253, 249, 0.88);
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(255, 253, 249, 0.92);
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 253, 249, 0.85);
+  background: rgba(255, 253, 249, 0.98);
   border-color: var(--ink);
 }
 
 .hero-metrics {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding-top: 24px;
+  gap: 34px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
 }
 
 .metric-num {
   display: block;
   font-family: var(--font-sans);
-  font-size: 26px;
+  font-size: 36px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   color: var(--ink);
 }
 
 .metric-label {
-  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
 .metric-divider {
   width: 1px;
-  height: 36px;
-  background: var(--line);
+  height: 46px;
+  background: var(--line-strong);
 }
 
 .hero-visual-spacer {
@@ -465,7 +469,7 @@ main, .site-header, .site-footer {
   100% { transform: translateX(100%); }
 }
 
-/* SECTION 2: ABOUT */
+/* SECTION 2: ABOUT — Large Alfiya Portrait (~1/2 page) + Crisp Text on Right */
 .about-section {
   min-height: 100vh;
   display: flex;
@@ -474,16 +478,16 @@ main, .site-header, .site-footer {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 52px;
+  align-items: center;
 }
 
-/* Editorial Cutout Portrait Standing in the Center of the Rotating Zodiac Wheel */
+/* Editorial Cutout Portrait Standing in the Center of the Large Rotating Zodiac Wheel */
 .portrait-stage {
   position: relative;
-  margin-top: 34px;
-  width: min(440px, 100%);
+  margin-top: 8px;
+  width: min(540px, 100%);
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -511,8 +515,8 @@ main, .site-header, .site-footer {
 .portrait-cutout {
   position: relative;
   z-index: 2;
-  width: 72%;
-  height: 92%;
+  width: 78%;
+  height: 94%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -525,9 +529,33 @@ main, .site-header, .site-footer {
   object-fit: contain;
   object-position: center bottom;
   display: block;
-  filter: drop-shadow(0 16px 26px rgba(110, 20, 35, 0.14));
+  filter: drop-shadow(0 18px 30px rgba(110, 20, 35, 0.14));
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+
+/* Compact, ultra-readable quote tucked cleanly into the bottom-left under Alfiya */
+.about-quote-compact {
+  margin-top: 18px;
+  max-width: 480px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 253, 248, 0.92);
+  border-radius: 0 14px 14px 0;
+  box-shadow: 0 10px 26px rgba(12, 34, 72, 0.04);
+}
+
+.about-quote-compact p {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.about-right-title {
+  font-size: clamp(26px, 2.8vw, 38px);
+  margin-bottom: 22px;
 }
 
 .glass-card {
@@ -616,38 +644,74 @@ main, .site-header, .site-footer {
   align-items: center;
 }
 
-.assembly-header {
+/* Night-Sky Starry Header Card for 02 / Точка сборки */
+.assembly-header.night-sky-card {
   text-align: center;
-  max-width: 780px;
-  background: rgba(248, 244, 236, 0.95);
-  padding: 20px 28px;
-  border-radius: 22px;
+  max-width: 820px;
+  width: 100%;
+  padding: 36px 40px 32px;
+  border-radius: 26px;
   position: relative;
   z-index: 5;
+  overflow: hidden;
+  border: 1px solid rgba(212, 180, 122, 0.42);
+  box-shadow: 0 28px 70px rgba(7, 18, 42, 0.24);
+  background:
+    radial-gradient(1.5px 1.5px at 12% 24%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(1.2px 1.2px at 26% 76%, rgba(236, 212, 162, 0.85), transparent),
+    radial-gradient(2px 2px at 42% 18%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 58% 82%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.8px 1.8px at 74% 26%, rgba(242, 220, 178, 0.92), transparent),
+    radial-gradient(1.3px 1.3px at 88% 68%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1px 1px at 18% 58%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 84% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 66% 14%, rgba(236, 212, 162, 0.78), transparent),
+    radial-gradient(1.4px 1.4px at 93% 42%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 7% 78%, rgba(236, 212, 162, 0.72), transparent),
+    radial-gradient(ellipse at 50% 0%, #173366 0%, #0b1c3d 55%, #071229 100%);
+}
+
+.night-sky-card .section-index {
+  color: #e9cfa0;
+  border-bottom-color: rgba(233, 207, 160, 0.38);
+}
+
+.night-sky-card .section-title {
+  color: #ffffff;
+}
+
+.night-sky-card .section-title em {
+  color: #f3dfb8;
+}
+
+.night-sky-sub {
+  margin-top: 18px;
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(243, 223, 184, 0.9);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(233, 207, 160, 0.28);
 }
 
 .assembly-stage-spacer {
   width: 100%;
-  height: min(64vh, 540px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 0;
+  height: min(62vh, 520px);
   pointer-events: none;
 }
 
-.wheel-caption-top,
-.wheel-caption-bottom {
+.filter-kicker {
+  display: inline-block;
   font-size: 11px;
-  letter-spacing: 0.22em;
-  color: var(--accent);
-  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  background: rgba(248, 244, 236, 0.95);
-  padding: 7px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 14px;
 }
 
 /* Interactive Question Filter — solid crisp surface so 3D wheel never interferes with reading */
@@ -781,9 +845,13 @@ main, .site-header, .site-footer {
 }
 
 .services-note {
-  max-width: 400px;
-  font-size: 14px;
-  color: var(--ink-muted);
+  max-width: 460px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-navy);
+  padding-left: 16px;
+  border-left: 3px solid var(--gold);
 }
 
 .services-grid {
