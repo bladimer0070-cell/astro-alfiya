@@ -888,6 +888,7 @@ const tabIndicator = document.querySelector('.tab-indicator');
 function syncTabIndicator(tab, instant = false) {
   if (!tabIndicator || !tab) return;
   if (instant) tabIndicator.style.transition = 'none';
+  tabIndicator.classList.toggle('is-blue', tab.dataset.filter === 'not-works');
   tabIndicator.style.width = `${tab.offsetWidth}px`;
   tabIndicator.style.height = `${tab.offsetHeight}px`;
   tabIndicator.style.transform = `translate3d(${tab.offsetLeft}px, ${tab.offsetTop}px, 0)`;
@@ -1196,7 +1197,7 @@ const I18N = {
     pr_3_desc: 'Все разборы строго приватны. Истории публикуются только обезличенно и с согласия.',
     sec_mech_tag: 'Точка сборки',
     mech_title: 'Когда вопрос сформулирован точно —<br><em>карта складывается в ответ</em>',
-    wheel_cap_top: '12 ЗНАКОВ · ТОЧНЫЙ РАЗБОР ВАШЕЙ СИТУАЦИИ',
+    wheel_cap_top: '12 ЗНАКОВ ЗОДИАКА · ТОЧНЫЙ РАЗБОР ВАШЕЙ СИТУАЦИИ',
     wheel_cap_bot: 'ОДИН ВОПРОС — ОДИН ТОЧНЫЙ ОТВЕТ',
     tab_works: 'Какие вопросы сработают',
     tab_not_works: 'Какие вопросы не беру',
@@ -1239,7 +1240,7 @@ const I18N = {
     s4_desc: 'Без точного времени карта «плывёт», а вместе с ней — и выводы. Ректификация восстанавливает точное время по ключевым событиям вашей жизни.',
     r1_t: 'Диапазон рождения 2–4 часа',
     r2_t: 'Диапазон рождения 4–8 часов',
-    r3_t: 'Известно время на бирке — перепроверка',
+    r3_t: 'Известно время на бирке (я всё равно перепроверю)',
     sec_cases_tag: 'Истории',
     cases_title: 'Самый частый вопрос:<br><em>«А это правда работает?»</em>',
     c1_tag: 'Поиск вещи',
@@ -1296,7 +1297,7 @@ const I18N = {
     pr_3_desc: 'Every consultation is strictly confidential. Stories are shared anonymously and only with permission.',
     sec_mech_tag: 'Point of Alignment',
     mech_title: 'When a question is clear —<br><em>the chart locks into an answer</em>',
-    wheel_cap_top: '12 SIGNS · CLEAR BREAKDOWN OF YOUR SITUATION',
+    wheel_cap_top: '12 ZODIAC SIGNS · CLEAR BREAKDOWN OF YOUR SITUATION',
     wheel_cap_bot: 'ONE QUESTION — ONE CLEAR ANSWER',
     tab_works: 'Questions that work',
     tab_not_works: 'What I do not take',
@@ -1339,7 +1340,7 @@ const I18N = {
     s4_desc: 'Without an exact birth time, the chart shifts — and so do predictions. Rectification restores your precise time using key life milestones.',
     r1_t: 'Birth time window 2–4 hours',
     r2_t: 'Birth time window 4–8 hours',
-    r3_t: 'Birth time on hospital tag — verification',
+    r3_t: 'Birth time on hospital tag (I will double-check it anyway)',
     sec_cases_tag: 'Stories',
     cases_title: 'The most common question:<br><em>“Does this really work?”</em>',
     c1_tag: 'Lost Item',
