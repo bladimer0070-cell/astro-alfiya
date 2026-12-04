@@ -534,34 +534,11 @@ main, .site-header, .site-footer {
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 
-/* Headline under Alfiya's portrait on the left + readable tides quote between Bio and I/II/III on the right */
-.about-left-title {
-  margin-top: 22px;
-  font-size: clamp(24px, 2.35vw, 33px);
-  line-height: 1.2;
-}
-
-.about-quote-mid {
-  margin-top: 18px;
-  padding: 20px 24px;
-  border-left: 3.5px solid var(--accent);
-  background: rgba(255, 253, 248, 0.96);
-  border-radius: 0 18px 18px 0;
-  border-top: 1px solid rgba(181, 146, 84, 0.25);
-  border-right: 1px solid rgba(181, 146, 84, 0.25);
-  border-bottom: 1px solid rgba(181, 146, 84, 0.25);
-  box-shadow: 0 12px 30px rgba(12, 34, 72, 0.05);
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.about-quote-mid p {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--ink-navy);
+/* Clean headline above bio on the right */
+.about-right-title {
+  font-size: clamp(26px, 2.75vw, 37px);
+  line-height: 1.18;
+  margin-bottom: 20px;
 }
 
 .glass-card {
