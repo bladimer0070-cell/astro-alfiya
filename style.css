@@ -32,7 +32,7 @@ html {
 body {
   background: radial-gradient(circle at 75% 18%, #fbf9f4 0%, var(--bg) 52%, #ece5d8 100%);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
 }
 
@@ -115,9 +115,11 @@ body {
 /* Fixed 3D Canvas — isolated GPU layer */
 #astro-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100lvh;
   z-index: 1;
   pointer-events: none;
   will-change: transform;
@@ -1840,6 +1842,7 @@ main, .site-header, .site-footer {
   .section { padding: 84px 0; }
   .glass-card, .service-card { padding: 26px; }
   .diplomas-grid { grid-template-columns: 1fr; }
+  .portrait-cutout img { filter: none; }
   .dl-nav { width: 36px; height: 36px; font-size: 15px; }
   .dl-stage { gap: 8px; }
   .dl-stage img { max-width: 78vw; max-height: 70vh; }

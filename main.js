@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 // Unlock native 120fps on ProMotion / high-refresh-rate displays (60fps floor)
 gsap.ticker.fps(120);
 gsap.ticker.lagSmoothing(0);
@@ -827,12 +828,22 @@ function animate() {
 // Single unified RAF synced directly with GSAP ScrollTrigger (zero frame desync!)
 gsap.ticker.add(animate);
 
+let lastResizeWidth = window.innerWidth;
+let resizeTimer = null;
+
 window.addEventListener('resize', () => {
-  mobileView = window.innerWidth < 980;
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  ScrollTrigger.refresh();
+  const newWidth = window.innerWidth;
+  if (mobileView && newWidth === lastResizeWidth) return;
+  lastResizeWidth = newWidth;
+
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    mobileView = window.innerWidth < 980;
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    ScrollTrigger.refresh();
+  }, 150);
 });
 
 /* =========================================================
@@ -1156,7 +1167,7 @@ const I18N = {
     dip_1_sub: 'Астролог-исследователь · Лицензия №&nbsp;040139',
     dip_1_open: 'Открыть сертификат →',
     dip_2_meta: '2003 · Госдиплом',
-    dip_2_title: 'Казанский педуниверситет (КГПУ)',
+    dip_2_title: 'Казанский государственный педагогический университет',
     dip_2_sub: 'Высшее образование · Педагог-психолог',
     dip_2_open: 'Открыть диплом →',
     sec_mech_tag: 'Точка сборки',
@@ -1383,7 +1394,7 @@ const DIPLOMAS = [
   },
   {
     src: 'diploma-psych.jpg',
-    captionRu: 'Государственный диплом о высшем образовании — КГПУ, специальность «Психология» (Педагог-психолог), 2003',
+    captionRu: 'Государственный диплом о высшем образовании — Казанский государственный педагогический университет, специальность «Психология» (Педагог-психолог), 2003',
     captionEn: 'State University Diploma in Higher Education — Kazan State Pedagogical University, Psychology, 2003',
   },
 ];
