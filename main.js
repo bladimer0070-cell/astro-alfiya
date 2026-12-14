@@ -1150,6 +1150,15 @@ const I18N = {
     pr_2_desc: 'На экспресс-разборе не беру оплату, пока не пообщаюсь с вами и не увижу вашу ситуацию в карте.',
     pr_3_title: 'Конфиденциальность',
     pr_3_desc: 'Все разборы строго приватны. Истории публикуются только обезличенно и с согласия.',
+    dip_label: 'Подтверждённая квалификация',
+    dip_1_meta: '2023 · Очно, 768 ч.',
+    dip_1_title: 'Академия Астрологии М.&nbsp;Б.&nbsp;Левина',
+    dip_1_sub: 'Астролог-исследователь · Лицензия №&nbsp;040139',
+    dip_1_open: 'Открыть сертификат →',
+    dip_2_meta: '2003 · Госдиплом',
+    dip_2_title: 'Казанский педуниверситет (КГПУ)',
+    dip_2_sub: 'Высшее образование · Педагог-психолог',
+    dip_2_open: 'Открыть диплом →',
     sec_mech_tag: 'Точка сборки',
     mech_title: 'Когда вопрос сформулирован точно —<br><em>карта складывается в ответ</em>',
     wheel_cap_top: '12 ЗНАКОВ ЗОДИАКА · ТОЧНЫЙ РАЗБОР ВАШЕЙ СИТУАЦИИ',
@@ -1256,6 +1265,15 @@ const I18N = {
     pr_2_desc: 'For an express question, I never take payment until we talk and I confirm the question is clear in the chart.',
     pr_3_title: 'Strict privacy',
     pr_3_desc: 'Every consultation is strictly confidential. Stories are shared anonymously and only with permission.',
+    dip_label: 'Verified Credentials',
+    dip_1_meta: '2023 · Full-time, 768 hrs',
+    dip_1_title: 'Moscow Academy of Astrology (M.&nbsp;B.&nbsp;Levin)',
+    dip_1_sub: 'Research Astrologer · License #040139',
+    dip_1_open: 'View certificate →',
+    dip_2_meta: '2003 · State Diploma',
+    dip_2_title: 'Kazan State Pedagogical University',
+    dip_2_sub: 'Higher Education · Educational Psychologist',
+    dip_2_open: 'View diploma →',
     sec_mech_tag: 'Point of Alignment',
     mech_title: 'When a question is clear —<br><em>the chart locks into an answer</em>',
     wheel_cap_top: '12 ZODIAC SIGNS · CLEAR BREAKDOWN OF YOUR SITUATION',
@@ -1353,3 +1371,80 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
     updateAllPrices(lang);
   });
 });
+
+// ============================================================
+// DIPLOMA LIGHTBOX MODAL
+// ============================================================
+const DIPLOMAS = [
+  {
+    src: 'diploma-astro.jpg',
+    captionRu: 'Сертификат ООО «Академия Астрологии» (М. Б. Левин) — очное отделение, 768 ч., квалификация «Астролог-исследователь», 2023',
+    captionEn: 'Certificate — Moscow Academy of Astrology (M. B. Levin), full-time 768 hrs, Research Astrologer, 2023',
+  },
+  {
+    src: 'diploma-psych.jpg',
+    captionRu: 'Государственный диплом о высшем образовании — КГПУ, специальность «Психология» (Педагог-психолог), 2003',
+    captionEn: 'State University Diploma in Higher Education — Kazan State Pedagogical University, Psychology, 2003',
+  },
+];
+
+const diplomaLightbox = document.getElementById('diploma-lightbox');
+const dlImg = document.getElementById('dl-img');
+const dlCaption = document.getElementById('dl-caption');
+const dlCounter = document.getElementById('dl-counter');
+let currentDiplomaIdx = 0;
+
+function renderDiplomaLightbox(idx) {
+  currentDiplomaIdx = (idx + DIPLOMAS.length) % DIPLOMAS.length;
+  const item = DIPLOMAS[currentDiplomaIdx];
+  if (dlImg) {
+    dlImg.src = item.src;
+    dlImg.alt = currentLang === 'en' ? item.captionEn : item.captionRu;
+  }
+  if (dlCaption) {
+    dlCaption.textContent = currentLang === 'en' ? item.captionEn : item.captionRu;
+  }
+  if (dlCounter) {
+    dlCounter.textContent = `${currentDiplomaIdx + 1} / ${DIPLOMAS.length}`;
+  }
+}
+
+function openDiplomaLightbox(idx) {
+  if (!diplomaLightbox) return;
+  renderDiplomaLightbox(idx);
+  diplomaLightbox.classList.add('open');
+  diplomaLightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDiplomaLightbox() {
+  if (!diplomaLightbox) return;
+  diplomaLightbox.classList.remove('open');
+  diplomaLightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (diplomaLightbox) {
+  document.querySelectorAll('.diploma-card[data-diploma-idx]').forEach((card) => {
+    card.addEventListener('click', () => {
+      openDiplomaLightbox(Number(card.dataset.diplomaIdx) || 0);
+    });
+  });
+
+  diplomaLightbox.querySelectorAll('[data-close-lightbox]').forEach((el) => {
+    el.addEventListener('click', closeDiplomaLightbox);
+  });
+
+  diplomaLightbox.querySelectorAll('[data-dl-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renderDiplomaLightbox(currentDiplomaIdx + Number(btn.dataset.dlNav));
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!diplomaLightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeDiplomaLightbox();
+    if (e.key === 'ArrowLeft') renderDiplomaLightbox(currentDiplomaIdx - 1);
+    if (e.key === 'ArrowRight') renderDiplomaLightbox(currentDiplomaIdx + 1);
+  });
+}

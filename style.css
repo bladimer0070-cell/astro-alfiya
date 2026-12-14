@@ -480,14 +480,24 @@ main, .site-header, .site-footer {
   display: grid;
   grid-template-columns: 1.06fr 0.94fr;
   gap: 52px;
-  align-items: center;
+  align-items: start;
+}
+
+.about-left {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.about-left .section-index {
+  margin-top: 0;
 }
 
 /* Editorial Cutout Portrait Standing in the Center of the Large Rotating Zodiac Wheel */
 .portrait-stage {
   position: relative;
-  margin-top: 8px;
-  width: min(540px, 100%);
+  margin: 0 auto;
+  width: min(470px, 100%);
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -538,7 +548,258 @@ main, .site-header, .site-footer {
 .about-left-top-title {
   font-size: clamp(23px, 2.3vw, 32px);
   line-height: 1.18;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
+}
+
+/* Confirmed Qualification — Two Clean Diploma Cards + Lightbox */
+.diplomas-block {
+  margin-top: 14px;
+}
+
+.diplomas-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.diplomas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.diploma-card {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid rgba(181, 146, 84, 0.3);
+  box-shadow: 0 12px 30px rgba(26, 29, 36, 0.05);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.diploma-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(122, 23, 40, 0.45);
+  box-shadow: 0 18px 36px rgba(122, 23, 40, 0.1);
+}
+
+.diploma-thumb {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3ede2;
+  border: 1px solid rgba(181, 146, 84, 0.24);
+}
+
+.diploma-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.diploma-thumb-psych img {
+  object-position: 92% 28%;
+}
+
+.diploma-card:hover .diploma-thumb img {
+  transform: scale(1.04);
+}
+
+.diploma-zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(26, 22, 28, 0.72);
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.diploma-card:hover .diploma-zoom {
+  background: var(--accent);
+  transform: scale(1.06);
+}
+
+.diploma-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.diploma-meta {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b6729;
+}
+
+.diploma-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.diploma-sub {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--ink-muted);
+}
+
+.diploma-action {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Diploma Lightbox Modal (Zero backdrop-filter for 60fps over WebGL) */
+.diploma-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.diploma-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dl-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 13, 18, 0.88);
+}
+
+.dl-dialog {
+  position: relative;
+  z-index: 2;
+  max-width: min(980px, 94vw);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.dl-close {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(24, 20, 26, 0.88);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dl-close:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.dl-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.dl-stage img {
+  max-width: min(820px, 82vw);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  background: #fff;
+}
+
+.dl-nav {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(24, 20, 26, 0.84);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dl-nav:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.dl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  padding: 6px 14px;
+}
+
+.dl-caption {
+  font-weight: 500;
+}
+
+.dl-counter {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .glass-card {
@@ -1578,6 +1839,10 @@ main, .site-header, .site-footer {
   .site-header { padding: 10px 16px; }
   .section { padding: 84px 0; }
   .glass-card, .service-card { padding: 26px; }
+  .diplomas-grid { grid-template-columns: 1fr; }
+  .dl-nav { width: 36px; height: 36px; font-size: 15px; }
+  .dl-stage { gap: 8px; }
+  .dl-stage img { max-width: 78vw; max-height: 70vh; }
   .hero-metrics { gap: 16px; flex-wrap: wrap; }
   .hero-lead, .editorial-p, .service-desc, .case-card p {
     font-size: 16px;

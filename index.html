@@ -402,6 +402,37 @@
               <img src="alfiya-cutout.png" alt="Альфия — астролог классической школы" loading="lazy" />
             </div>
           </div>
+
+          <div class="diplomas-block">
+            <div class="diplomas-label" data-i18n="dip_label">Подтверждённая квалификация</div>
+            <div class="diplomas-grid">
+              <button type="button" class="diploma-card" data-diploma-idx="0" aria-label="Открыть сертификат Академии Астрологии М. Б. Левина">
+                <div class="diploma-thumb">
+                  <img src="diploma-astro.jpg" alt="Сертификат Академии Астрологии им. М. Б. Левина" loading="lazy" />
+                  <span class="diploma-zoom" aria-hidden="true">↗</span>
+                </div>
+                <div class="diploma-info">
+                  <span class="diploma-meta" data-i18n="dip_1_meta">2023 · Очно, 768 ч.</span>
+                  <strong class="diploma-title" data-i18n="dip_1_title">Академия Астрологии М.&nbsp;Б.&nbsp;Левина</strong>
+                  <span class="diploma-sub" data-i18n="dip_1_sub">Астролог-исследователь · Лицензия №&nbsp;040139</span>
+                  <span class="diploma-action" data-i18n="dip_1_open">Открыть сертификат →</span>
+                </div>
+              </button>
+
+              <button type="button" class="diploma-card" data-diploma-idx="1" aria-label="Открыть государственный диплом о высшем образовании по психологии">
+                <div class="diploma-thumb diploma-thumb-psych">
+                  <img src="diploma-psych.jpg" alt="Государственный диплом КГПУ — Педагог-психолог" loading="lazy" />
+                  <span class="diploma-zoom" aria-hidden="true">↗</span>
+                </div>
+                <div class="diploma-info">
+                  <span class="diploma-meta" data-i18n="dip_2_meta">2003 · Госдиплом</span>
+                  <strong class="diploma-title" data-i18n="dip_2_title">Казанский педуниверситет (КГПУ)</strong>
+                  <span class="diploma-sub" data-i18n="dip_2_sub">Высшее образование · Педагог-психолог</span>
+                  <span class="diploma-action" data-i18n="dip_2_open">Открыть диплом →</span>
+                </div>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="about-right">
@@ -826,6 +857,23 @@
           </span>
           <span class="mm-arrow">→</span>
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diploma Lightbox Modal -->
+  <div id="diploma-lightbox" class="diploma-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dl-caption">
+    <div class="dl-backdrop" data-close-lightbox></div>
+    <div class="dl-dialog">
+      <button type="button" class="dl-close" data-close-lightbox aria-label="Закрыть">×</button>
+      <div class="dl-stage">
+        <button type="button" class="dl-nav dl-prev" data-dl-nav="-1" aria-label="Предыдущий документ">←</button>
+        <img id="dl-img" src="" alt="" />
+        <button type="button" class="dl-nav dl-next" data-dl-nav="1" aria-label="Следующий документ">→</button>
+      </div>
+      <div class="dl-footer">
+        <div id="dl-caption" class="dl-caption"></div>
+        <div id="dl-counter" class="dl-counter">1 / 2</div>
       </div>
     </div>
   </div>
