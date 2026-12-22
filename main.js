@@ -917,7 +917,7 @@ function formatPriceNumber(val, lang) {
   return `${Math.round(val / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
 }
 
-const priceTweenState = { val: 15000 };
+const priceTweenState = { val: 20000 };
 let priceTween = null;
 
 function animateForecastPrice(targetStr, lang) {
